@@ -22,7 +22,7 @@
                     <th data-id="{{$host->id}}" data-currentName="{{$host->name}}" class="">{{$host->name}} <i class="las la-edit hostName"></i></th>
                     <th >{{$host->vendor}}</th>
                     <td >{{$host->lastIp}}</td>
-                    <td >{{$host->mac}}</td>
+                    <td class="mac">{{$host->mac}}</td>
                     <td >{{$host->lastUp}}</td>
                   </tr>
                 @endforeach
@@ -34,6 +34,94 @@
 
 @section('css')
 <style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Header */
+thead {
+    background: #f3f4f6;
+}
+
+th {
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+/* Lignes */
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #1f2937;
+}
+
+/* Hover */
+tbody tr:hover {
+    background: #f9fafb;
+    transition: background 0.2s;
+}
+
+/* Zebra */
+tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+/* IP / MAC en monospace */
+.ip, .mac {
+    font-family: monospace;
+    color: #111827;
+}
+
+.mac {
+    font-family: monospace;
+    filter: blur(4px);
+    transition: filter 0.2s ease;
+    cursor: pointer;
+}
+
+/* Au survol → net */
+.mac:hover {
+    filter: blur(0);
+}
+
+
+/* Vendor discret */
+.vendor {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* Nom plus visible */
+.name {
+    font-weight: 600;
+}
+
+/* Date atténuée */
+.date {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+/* Petit icône edit */
+.edit {
+    margin-left: 6px;
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.edit:hover {
+    opacity: 1;
+}
+
 thead th {
     border: 1px solid;
 }

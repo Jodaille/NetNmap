@@ -35,4 +35,11 @@ class HostController extends Controller
             'id' => $params->id,
         ]);
     }
+
+public function json()
+{
+    $hosts = Host::orderBy('lastUp', 'DESC')->get();
+
+    return response()->json($hosts);
+}
 }
